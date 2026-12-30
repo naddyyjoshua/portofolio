@@ -1,0 +1,12 @@
+CREATE DATABASE IF NOT EXISTS portofolio CHARACTER SET utf8mb4;
+CREATE USER IF NOT EXISTS 'portofolio'@'localhost' IDENTIFIED BY 'portofolio';
+GRANT SELECT, INSERT ON portofolio.* TO 'portofolio'@'localhost';
+
+USE portofolio;
+CREATE TABLE IF NOT EXISTS kontak (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nama VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL,
+  pesan TEXT NOT NULL,
+  dibuat_pada TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
